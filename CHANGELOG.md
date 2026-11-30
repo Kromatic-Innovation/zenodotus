@@ -60,13 +60,6 @@ and adds a GitHub Release job for tags.
   reporting route; that is documentation only.
 - **Upgrade steps.** None.
 
-### Fixed
-
-- `zenodotus --version` now prints the installed version
-  (`zenodotus <version>`) and exits 0. `zenodotus review --version X.Y.Z` is
-  unchanged (the release under review); its help text now says so. CONTRIBUTING
-  points bug reporters at the new flag, and README lists it (#140).
-
 ### Changed
 
 - Project status is now **maintenance**: the README Status section says so
@@ -74,6 +67,13 @@ and adds a GitHub Release job for tags.
   `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as
   the reporting route, because GitHub private vulnerability reporting is not
   enabled on this repository. No code change.
+
+### Fixed
+
+- `zenodotus --version` now prints the installed version
+  (`zenodotus <version>`) and exits 0. `zenodotus review --version X.Y.Z` is
+  unchanged (the release under review); its help text now says so. CONTRIBUTING
+  points bug reporters at the new flag, and README lists it (#140).
 
 ### Maintenance
 
