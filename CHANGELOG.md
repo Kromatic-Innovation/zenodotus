@@ -50,9 +50,9 @@ Releases before this convention are not rewritten.
 
 - Project status is now **maintenance**: the README Status section says so
   (bug and security fixes only, best-effort; no new features planned) and
-  `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as the reporting route,
-  because GitHub private vulnerability reporting is not enabled on this
-  repository. No code change.
+  `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as
+  the reporting route, because GitHub private vulnerability reporting is not
+  enabled on this repository. No code change.
 
 ### Maintenance
 
@@ -68,6 +68,9 @@ Releases before this convention are not rewritten.
 - Added a `Maintenance` section to the changelog conventions, and recorded in
   `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release
   (#139, #146). Documentation only.
+- Corrected the comment above the `pypa/gh-action-pypi-publish` step in
+  `release.yml`: the action is pinned by full commit SHA (v1.14.2), not by
+  semver tag. Comment only; the pin itself is unchanged.
 
 ## [0.4.0] - 2026-11-24
 

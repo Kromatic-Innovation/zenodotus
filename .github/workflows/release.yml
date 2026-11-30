@@ -93,12 +93,10 @@ jobs:
           name: dist
           path: dist/
 
-      # pypa/gh-action-pypi-publish is a Docker container action, pinned by
-      # semver tag rather than SHA — pinning at a SHA causes the container
-      # pull to 404 ("manifest unknown"). pypa is a first-party trusted
-      # publisher and the OIDC exchange with PyPI verifies both the repo
-      # and the workflow ref at publish time, same tradeoff athenaeum's
-      # release.yml documents.
+      # pypa/gh-action-pypi-publish is pinned by full commit SHA (the commit
+      # behind the v1.14.2 tag; the SHA comment on the uses: line names it).
+      # pypa is a first-party trusted publisher and the OIDC exchange with
+      # PyPI verifies both the repo and the workflow ref at publish time.
       - name: Publish to PyPI via Trusted Publishing
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # v1.14.2
         with:
