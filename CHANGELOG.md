@@ -30,8 +30,8 @@ a user reads, such as the README, go in these sections too.
 From the next release on, changes that no consumer can observe go under a
 separate **Maintenance** heading instead of beside the headline sections:
 CI and workflow edits, dependency and action-pin bumps, lint configuration,
-tooling changes, and contributor or process documentation. A Maintenance entry never changes the version bump on
-its own. A change that alters runtime behaviour belongs under Added, Changed
+tooling changes, and contributor or process documentation. A Maintenance
+entry never changes the version bump on its own. A change that alters runtime behaviour belongs under Added, Changed
 or Fixed even when it was made while touching tooling. Keeping the two apart
 keeps the headline short and makes the release diff easier to scan when
 bisecting.
@@ -41,10 +41,10 @@ Releases before this convention are not rewritten.
 
 ### Fixed
 
-- `zenodotus --version` now prints the installed version (`zenodotus <version>`) and
-  exits 0. `zenodotus review --version X.Y.Z` is unchanged (the release under
-  review); its help text now says so. README and CONTRIBUTING point bug reporters
-  at the new flag (#140).
+- `zenodotus --version` now prints the installed version
+  (`zenodotus <version>`) and exits 0. `zenodotus review --version X.Y.Z` is
+  unchanged (the release under review); its help text now says so. README and
+  CONTRIBUTING point bug reporters at the new flag (#140).
 
 ### Changed
 
