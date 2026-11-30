@@ -56,6 +56,12 @@ Releases before this convention are not rewritten.
 
 ### Maintenance
 
+- Pushing a `v*` tag now also creates a GitHub Release whose body is that
+  version's section of this changelog. The release is created after the PyPI
+  publish; the notes are extracted (and the build fails if the version has no
+  non-empty section) before it. The existing v0.1.0 through v0.4.0 tags get
+  the same releases, created by hand from their changelog sections. No code
+  change to the package.
 - Re-synced `promote-main.yml` from the shared template (#145): bumped
   `actions/create-github-app-token` to v3.4.0 and reworded comments and log
   strings. No workflow logic changed.
