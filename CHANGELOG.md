@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Zenodotus is **pre-1.0 (0.x)**. MAJOR is reserved for the 1.0 stability
 commitment and stays unused, so MINOR and PATCH do double duty:
 
-- **PATCH** (`0.x.Y` → `0.x.Y+1`) — no consumer-visible behaviour change.
+- **PATCH** (`0.x.Y` → `0.x.Y+1`) — bug fixes and other changes that add no
+  new consumer-visible surface.
 - **MINOR** (`0.x.Y` → `0.x+1.0`) — any consumer-visible *addition*, **or** any
   *breaking* change. Because MAJOR is off-limits pre-1.0, a breaking change still
   lands as MINOR — which is surprising to a strict-semver reader. **Every MINOR
@@ -20,17 +21,20 @@ commitment and stays unused, so MINOR and PATCH do double duty:
 ## Changelog sections
 
 Release entries use the Keep a Changelog headings for consumer-visible
-changes: **Added**, **Changed**, **Fixed**, **Removed**, **Deprecated** and
+changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** and
 **Security**. Those headline sections describe what a user of the package
-sees, and a release's one-sentence headline is drawn from them.
+sees, and a release's one-sentence headline (the summary sentence under the
+release heading, as in 0.4.0) is drawn from them. Documentation changes that
+a user reads, such as the README, go in these sections too.
 
 From the next release on, changes that no consumer can observe go under a
 separate **Maintenance** heading instead of beside the headline sections:
-CI and workflow edits, dependency and action-pin bumps, lint configuration
-and tooling changes. A Maintenance entry never changes the version bump on
+CI and workflow edits, dependency and action-pin bumps, lint configuration,
+tooling changes, and contributor or process documentation. A Maintenance entry never changes the version bump on
 its own. A change that alters runtime behaviour belongs under Added, Changed
 or Fixed even when it was made while touching tooling. Keeping the two apart
-keeps the headline short and makes a bisect across a release easier to read.
+keeps the headline short and makes the release diff easier to scan when
+bisecting.
 Releases before this convention are not rewritten.
 
 ## [Unreleased]
@@ -45,11 +49,12 @@ Releases before this convention are not rewritten.
 
 ### Maintenance
 
-- Re-synced the CI workflows from the shared template (#145): `promote-main.yml`
-  was refreshed and the action pins were bumped. No workflow logic changed.
+- Re-synced `promote-main.yml` from the shared template (#145): bumped
+  `actions/create-github-app-token` to v3.4.0 and reworded comments and log
+  strings. No workflow logic changed.
 - Added a `Maintenance` section to the changelog conventions, and recorded in
-  `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release (#139).
-  Documentation only.
+  `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release
+  (#139, #146). Documentation only.
 
 ## [0.4.0] - 2026-11-24
 
