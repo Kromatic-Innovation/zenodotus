@@ -5,6 +5,7 @@ and security fixes only, on a best-effort basis, with no new features planned
 (see the Status section of README.md). Bug-fix and security-fix contributions
 are welcome.
 
+- Reporting a bug? Include the output of `zenodotus --version`.
 - Python >= 3.11. `pip install -e ".[dev]"`, `ruff check .`, `pytest`.
 - The `discovery_log` module is load-bearing — do not weaken its schema without
   updating docs/CONCEPT.md and the prove-itself evals.

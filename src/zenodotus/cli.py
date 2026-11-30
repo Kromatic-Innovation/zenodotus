@@ -24,7 +24,7 @@ import json
 import sys
 from datetime import UTC, datetime
 
-from . import config, fileset, gates, panel, verdict_marker
+from . import __version__, config, fileset, gates, panel, verdict_marker
 
 
 def _utcnow_iso() -> str:
@@ -257,6 +257,10 @@ def _print_human(result: dict, out=None) -> None:
 
 def main(argv: list[str] | None = None, *, provider=None, now: str | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zenodotus", description=__doc__)
+    # Installed version. `review --version` below is the release under review (#140).
+    parser.add_argument("--version", action="version",
+                        version=f"%(prog)s {__version__}",
+                        help="Print the installed zenodotus version and exit")
     sub = parser.add_subparsers(dest="command", required=True)
     review = sub.add_parser("review", help="Review a repo/path for OSS release readiness")
     review.add_argument("path", help="Path to the repository under review")
@@ -275,7 +279,8 @@ def main(argv: list[str] | None = None, *, provider=None, now: str | None = None
                         help="The previous release's tag. Enables diff scope; without it "
                              "the bump class is none and the scope is always full.")
     review.add_argument("--version", dest="version", default=None,
-                        help="The version being released (MAJOR.MINOR.PATCH). With "
+                        help="The release version under review (MAJOR.MINOR.PATCH), not the "
+                             "installed zenodotus version (use `zenodotus --version`). With "
                              "--prior-tag, derives the bump class when --bump-class is "
                              "absent.")
     review.add_argument("--bump-class", dest="bump_class", default=None,

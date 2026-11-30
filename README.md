@@ -147,13 +147,14 @@ export ZENODOTUS_MODEL=claude-sonnet-5   # required, no default model; any curre
 zenodotus review /path/to/repo                     # human-readable verdict
 zenodotus review /path/to/repo --json              # machine-readable
 python -m zenodotus review . --reviewers 5 --log discoveries.jsonl
+zenodotus --version                                # print the installed version
 ```
 
 Options:
 
 - `--json` — machine-readable output (includes each gate's `skipped`/`passed` status, the three-state `verdict`, and the raw `panel_verdict` before policy).
 - `--reviewers N` — run N generic reviewers instead of the lens panel (default: unset — one reviewer per lens in `personas`; see [Configuration](#configuration-zenodotusjson)).
-- `--prior-tag REF` (alias `--base-ref`), `--version X.Y.Z`, `--bump-class {patch,minor,major,none}` — the release being reviewed. They pick the scope; see [Configuration](#configuration-zenodotusjson).
+- `--prior-tag REF` (alias `--base-ref`), `--version X.Y.Z`, `--bump-class {patch,minor,major,none}` — the release being reviewed (`review --version` is the release under review; the installed version is `zenodotus --version`). They pick the scope; see [Configuration](#configuration-zenodotusjson).
 - `--scope {diff,full}`, `--personas LIST`, `--prior-rulings {on,off}`, `--prior-findings PATH`, `--nit-bar {strict,standard}`, `--model ID` — override the matching [configuration](#configuration-zenodotusjson) keys for one run.
 - `--config PATH` — read settings from PATH instead of `<repo>/.zenodotus.json`; `--no-config` ignores the file.
 - `--log PATH` — discovery-log JSONL path; `--log ''` disables logging.
