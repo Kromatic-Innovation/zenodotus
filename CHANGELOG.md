@@ -10,14 +10,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Zenodotus is **pre-1.0 (0.x)**. MAJOR is reserved for the 1.0 stability
 commitment and stays unused, so MINOR and PATCH do double duty:
 
-- **PATCH** (`0.x.Y` → `0.x.Y+1`) — no consumer-visible behaviour change.
+- **PATCH** (`0.x.Y` → `0.x.Y+1`) — bug fixes and other changes that add no
+  new consumer-visible surface.
 - **MINOR** (`0.x.Y` → `0.x+1.0`) — any consumer-visible *addition*, **or** any
   *breaking* change. Because MAJOR is off-limits pre-1.0, a breaking change still
   lands as MINOR — which is surprising to a strict-semver reader. **Every MINOR
   entry therefore states its breaking status explicitly**, rather than leaving
   the version number to imply it.
 
+## Changelog sections
+
+Release entries use the Keep a Changelog headings for consumer-visible
+changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** and
+**Security**. Those headline sections describe what a user of the package
+sees, and a release's one-sentence headline (the summary sentence under the
+release heading, as in 0.4.0) is drawn from them. Documentation changes that
+a user reads, such as the README, go in these sections too.
+
+From the next release on, changes that no consumer can observe go under a
+separate **Maintenance** heading instead of beside the headline sections:
+CI and workflow edits, dependency and action-pin bumps, lint configuration,
+tooling changes, and contributor or process documentation. A Maintenance entry never changes the version bump on
+its own. A change that alters runtime behaviour belongs under Added, Changed
+or Fixed even when it was made while touching tooling. Keeping the two apart
+keeps the headline short and makes the release diff easier to scan when
+bisecting.
+Releases before this convention are not rewritten.
+
 ## [Unreleased]
+
+### Fixed
+
+- `zenodotus --version` now prints the installed version (`zenodotus <version>`) and
+  exits 0. `zenodotus review --version X.Y.Z` is unchanged (the release under
+  review); its help text now says so. README and CONTRIBUTING point bug reporters
+  at the new flag (#140).
 
 ### Changed
 
@@ -35,6 +62,12 @@ commitment and stays unused, so MINOR and PATCH do double duty:
   non-empty section) before it. The existing v0.1.0 through v0.4.0 tags get
   the same releases, created by hand from their changelog sections. No code
   change to the package.
+- Re-synced `promote-main.yml` from the shared template (#145): bumped
+  `actions/create-github-app-token` to v3.4.0 and reworded comments and log
+  strings. No workflow logic changed.
+- Added a `Maintenance` section to the changelog conventions, and recorded in
+  `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release
+  (#139, #146). Documentation only.
 
 ## [0.4.0] - 2026-11-24
 
