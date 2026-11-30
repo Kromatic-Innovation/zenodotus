@@ -257,9 +257,7 @@ def _print_human(result: dict, out=None) -> None:
 
 def main(argv: list[str] | None = None, *, provider=None, now: str | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zenodotus", description=__doc__)
-    # Top-level only: prints the installed package version and exits 0 before the
-    # required-subcommand check. `review --version` below is a different thing — the
-    # release under review — and stays on the subparser (issue #140).
+    # Installed version. `review --version` below is the release under review (#140).
     parser.add_argument("--version", action="version",
                         version=f"%(prog)s {__version__}",
                         help="Print the installed zenodotus version and exit")

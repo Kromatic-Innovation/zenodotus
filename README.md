@@ -147,7 +147,7 @@ export ZENODOTUS_MODEL=claude-sonnet-5   # required, no default model; any curre
 zenodotus review /path/to/repo                     # human-readable verdict
 zenodotus review /path/to/repo --json              # machine-readable
 python -m zenodotus review . --reviewers 5 --log discoveries.jsonl
-zenodotus --version                                # print the installed version (include it in bug reports)
+zenodotus --version                                # print the installed version
 ```
 
 Options:

@@ -527,7 +527,7 @@ def test_top_level_version_prints_installed_version_and_exits_zero(capsys):
     assert capsys.readouterr().out.strip() == f"zenodotus {__version__}"
 
 
-def test_review_version_keeps_meaning_release_under_review(tmp_path, monkeypatch, capsys):
+def test_review_version_keeps_meaning_release_under_review(tmp_path, monkeypatch):
     from zenodotus import cli
 
     seen = {}
@@ -537,8 +537,14 @@ def test_review_version_keeps_meaning_release_under_review(tmp_path, monkeypatch
         raise cli.config.ConfigError("stop here")
 
     monkeypatch.setattr(cli, "_run_review", fake_run_review)
+    # 2 is the ConfigError exit code from the stub; it only ends the run early.
     assert main(["review", str(tmp_path), "--version", "1.2.3"]) == 2
     assert seen["version"] == "1.2.3"
-    # It is the reviewed release, not the installed version: nothing was printed
-    # as a version banner.
+
+
+def test_review_version_requires_a_value(tmp_path, capsys):
+    # `review --version` with no value is an argparse usage error, not a version print.
+    with pytest.raises(SystemExit) as exc:
+        main(["review", str(tmp_path), "--version"])
+    assert exc.value.code == 2
     assert f"zenodotus {__version__}" not in capsys.readouterr().out
