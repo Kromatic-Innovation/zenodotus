@@ -9,7 +9,8 @@ tags that predate the workflow job)::
 
 A section starts at the ``## [X.Y.Z]`` heading and ends at the next ``## ``
 heading or at the trailing block of ``[X.Y.Z]: <url>`` link-reference
-definitions, whichever comes first. ``###`` subheadings (Added, Changed,
+definitions, whichever comes first (a link reference followed by other text
+before the next heading is an error). Fences must be closed. ``###`` subheadings (Added, Changed,
 Maintenance, ...) are part of the section. Headings inside fenced code blocks
 are ignored. The heading line itself is omitted from the output: the release
 page already carries the tag name and date.
@@ -30,31 +31,64 @@ GITHUB_BODY_LIMIT = 125_000
 
 _H2 = re.compile(r"^## ")
 _LINK_REF = re.compile(r"^\[[^\]]+\]:\s*\S")
-_FENCE = re.compile(r"^\s*(```|~~~)")
+_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
 class ReleaseNotesError(Exception):
     """The release notes cannot be produced for the requested version."""
 
 
+def _scan(lines: list[str]):
+    """Yield (line, in_fence) per line, tracking CommonMark-style code fences.
+
+    A fence closes only on the same character, at least as long as the opener.
+    Raises ReleaseNotesError if a fence is still open at end of file.
+    """
+    opener = ""
+    for line in lines:
+        m = _FENCE.match(line)
+        if m and not opener:
+            opener = m.group(1)
+            yield line, True
+        elif m and opener and m.group(1)[0] == opener[0] and len(m.group(1)) >= len(opener):
+            opener = ""
+            yield line, True
+        else:
+            yield line, bool(opener)
+    if opener:
+        raise ReleaseNotesError(
+            "CHANGELOG.md ends inside an unclosed code fence; close it so sections parse."
+        )
+
+
 def extract_section(changelog: str, version: str) -> str:
     """Return the body of the ``## [version]`` section of ``changelog``.
 
-    Raises ReleaseNotesError if the section is missing, empty, or too long.
+    Raises ReleaseNotesError if the section is missing, empty, too long, or if
+    a link-reference line appears before the section's real end (which would
+    silently cut the notes short).
     """
     heading = re.compile(rf"^## \[{re.escape(version)}\](\s|$)")
     body: list[str] = []
     found = False
-    in_fence = False
-    for line in changelog.splitlines():
-        if _FENCE.match(line):
-            in_fence = not in_fence
+    in_refs = False
+    for line, in_fence in _scan(changelog.splitlines()):
         if not found:
             found = bool(heading.match(line)) and not in_fence
             continue
-        if not in_fence and (_H2.match(line) or _LINK_REF.match(line)):
+        if not in_fence and _H2.match(line):
             break
-        body.append(line)
+        if in_refs:
+            if line.strip() and not _LINK_REF.match(line):
+                raise ReleaseNotesError(
+                    f"The '## [{version}]' section has a link-reference line "
+                    f"followed by more text ({line[:40]!r}); move link references "
+                    "to the end of the file so the notes are not cut short."
+                )
+        elif not in_fence and _LINK_REF.match(line):
+            in_refs = True
+        else:
+            body.append(line)
     if not found:
         raise ReleaseNotesError(
             f"CHANGELOG.md has no '## [{version}]' section. Add one before tagging."
@@ -81,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     version = args.version.removeprefix("v")
     try:
         notes = extract_section(args.changelog.read_text(encoding="utf-8"), version)
-    except (ReleaseNotesError, OSError) as exc:
+    except (ReleaseNotesError, OSError, UnicodeDecodeError) as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 1
     if args.output:

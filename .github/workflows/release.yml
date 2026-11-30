@@ -121,6 +121,12 @@ jobs:
       # duplicate. The probe separates a true 404 (no release yet, create it)
       # from any other API failure (auth, 5xx), which fails loudly instead of
       # creating a release on unknown state.
+      # Recovery: if this job fails after PyPI succeeded, use "Re-run failed
+      # jobs". "Re-run all jobs" re-uploads to PyPI, which rejects the
+      # existing files, so `publish` fails and this job never runs.
+      # A hand-made DRAFT release for the tag is invisible to the probe (the
+      # API does not return drafts), so delete the draft rather than rely on
+      # the skip.
       - name: Create GitHub Release (skip if it already exists)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,8 +143,15 @@ jobs:
             echo "::error::Release existence probe for $GITHUB_REF_NAME failed with a non-404 error; refusing to create a release on unknown state. Probe output: $probe_err"
             exit 1
           fi
+          # PEP 440 pre-releases (0.5.0rc1, 0.5.0a1, ...) contain a letter
+          # after the numeric release: mark them pre-release, never Latest.
+          flags=()
+          if printf '%s' "${GITHUB_REF_NAME#v}" | grep -q '[A-Za-z]'; then
+            flags+=(--prerelease --latest=false)
+          fi
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --title "$GITHUB_REF_NAME" \
-            --notes-file release-notes.md
+            --notes-file release-notes.md \
+            "${flags[@]}"

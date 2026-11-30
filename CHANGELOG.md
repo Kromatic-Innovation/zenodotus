@@ -32,8 +32,9 @@ commitment and stays unused, so MINOR and PATCH do double duty:
 - Pushing a `v*` tag now also creates a GitHub Release whose body is that
   version's section of this changelog. The release is created after the PyPI
   publish; the notes are extracted (and the build fails if the version has no
-  non-empty section) before it. Releases for v0.1.0 through v0.4.0 are
-  backfilled. No code change to the package.
+  non-empty section) before it. The existing v0.1.0 through v0.4.0 tags get
+  the same releases, created by hand from their changelog sections. No code
+  change to the package.
 
 ## [0.4.0] - 2026-11-24
 
