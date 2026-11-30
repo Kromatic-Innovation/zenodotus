@@ -39,6 +39,23 @@ Releases before this convention are not rewritten.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-29
+
+Patch release: installed-version flag. `zenodotus --version` now prints the
+installed version, which bug reports need. The release also records the
+project's maintenance status and adds a GitHub Release job for tags.
+
+**Summary.**
+
+- **Behaviour changes.** `zenodotus --version` is new at the top level: it
+  prints `zenodotus <version>` and exits 0.
+  `zenodotus review --version X.Y.Z` is unchanged: it is still the release
+  under review, and its help text now says so. Nothing else in the package
+  changes at runtime.
+- **Security-relevant changes.** None. `SECURITY.md` now names email as the
+  reporting route; that is documentation only.
+- **Upgrade steps.** None.
+
 ### Fixed
 
 - `zenodotus --version` now prints the installed version
@@ -68,6 +85,13 @@ Releases before this convention are not rewritten.
 - Added a `Maintenance` section to the changelog conventions, and recorded in
   `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release
   (#139, #146). Documentation only.
+- Added `scripts/extract_release_notes.py`, which the release workflow uses to
+  pull a version's section out of this changelog. It tracks code fences per
+  CommonMark and fails on an unclosed fence, on text after a mid-section link
+  reference, and on an undecodable file. Its tests cover every existing
+  release section. The release job marks PEP 440 pre-release tags
+  (such as `0.5.0rc1`) as pre-releases, and `CONTRIBUTING.md` has a new
+  "Releases" section covering the tag flow and re-running a failed job (#144).
 - Corrected the comment above the `pypa/gh-action-pypi-publish` step in
   `release.yml`: the action is pinned by full commit SHA (v1.14.2), not by
   semver tag. Comment only; the pin itself is unchanged.
@@ -313,6 +337,7 @@ Initial packaging refinement of the bootstrap scaffold release.
 Initial bootstrap scaffold release: deterministic pre-gates plus the
 no-context reviewer panel.
 
+[0.4.1]: https://github.com/Kromatic-Innovation/zenodotus/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Kromatic-Innovation/zenodotus/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Kromatic-Innovation/zenodotus/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Kromatic-Innovation/zenodotus/compare/v0.1.1...v0.2.0
