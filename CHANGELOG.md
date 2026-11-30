@@ -27,6 +27,14 @@ commitment and stays unused, so MINOR and PATCH do double duty:
   because GitHub private vulnerability reporting is not enabled on this
   repository. No code change.
 
+### Maintenance
+
+- Pushing a `v*` tag now also creates a GitHub Release whose body is that
+  version's section of this changelog. The release is created after the PyPI
+  publish; the notes are extracted (and the build fails if the version has no
+  non-empty section) before it. Releases for v0.1.0 through v0.4.0 are
+  backfilled. No code change to the package.
+
 ## [0.4.0] - 2026-11-24
 
 Minor release: configurable review. `zenodotus review` now reads an optional

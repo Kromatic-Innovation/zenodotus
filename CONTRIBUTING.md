@@ -8,3 +8,11 @@ are welcome.
 - Python >= 3.11. `pip install -e ".[dev]"`, `ruff check .`, `pytest`.
 - The `discovery_log` module is load-bearing — do not weaken its schema without
   updating docs/CONCEPT.md and the prove-itself evals.
+
+## Releases
+
+Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`: it builds, publishes
+to PyPI, then creates a GitHub Release whose body is the `## [X.Y.Z]` section of
+CHANGELOG.md (via `scripts/extract_release_notes.py`). Add that section, with
+at least one entry, before tagging; a tag whose version has no section fails the
+build before anything is published.

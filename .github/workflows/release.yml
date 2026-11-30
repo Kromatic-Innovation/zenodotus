@@ -54,6 +54,13 @@ jobs:
             exit 1
           fi
 
+      # Fails the build (and so the PyPI publish) if CHANGELOG.md has no
+      # non-empty section for this version. Decided here, before `publish`,
+      # because a PyPI upload cannot be undone: a missing section must stop
+      # the release before it ships, not after.
+      - name: Extract release notes from CHANGELOG.md
+        run: python scripts/extract_release_notes.py --version "${GITHUB_REF_NAME#v}" --output release-notes.md
+
       - name: Build distributions
         run: python -m build
 
@@ -62,6 +69,12 @@ jobs:
         with:
           name: dist
           path: dist/
+
+      - name: Upload release notes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: release-notes
+          path: release-notes.md
 
   publish:
     name: Publish to PyPI
@@ -90,3 +103,42 @@ jobs:
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # v1.14.2
         with:
           attestations: true
+
+  github-release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # create the release for the pushed tag
+    steps:
+      - name: Download release notes
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
+        with:
+          name: release-notes
+
+      # Idempotent: a release may already exist for the tag (cut by hand, or
+      # a re-run of this workflow), so skip cleanly rather than fail or
+      # duplicate. The probe separates a true 404 (no release yet, create it)
+      # from any other API failure (auth, 5xx), which fails loudly instead of
+      # creating a release on unknown state.
+      - name: Create GitHub Release (skip if it already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          probe_err=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${GITHUB_REF_NAME}" --silent 2>&1)
+          probe_rc=$?
+          set -e
+          if [ "$probe_rc" -eq 0 ]; then
+            echo "Release $GITHUB_REF_NAME already exists, skipping."
+            exit 0
+          fi
+          if ! printf '%s\n' "$probe_err" | grep -q "HTTP 404"; then
+            echo "::error::Release existence probe for $GITHUB_REF_NAME failed with a non-404 error; refusing to create a release on unknown state. Probe output: $probe_err"
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md
