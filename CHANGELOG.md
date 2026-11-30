@@ -30,8 +30,8 @@ a user reads, such as the README, go in these sections too.
 From the next release on, changes that no consumer can observe go under a
 separate **Maintenance** heading instead of beside the headline sections:
 CI and workflow edits, dependency and action-pin bumps, lint configuration,
-tooling changes, and contributor or process documentation. A Maintenance entry never changes the version bump on
-its own. A change that alters runtime behaviour belongs under Added, Changed
+tooling changes, and contributor or process documentation. A Maintenance
+entry never changes the version bump on its own. A change that alters runtime behaviour belongs under Added, Changed
 or Fixed even when it was made while touching tooling. Keeping the two apart
 keeps the headline short and makes the release diff easier to scan when
 bisecting.
@@ -41,18 +41,18 @@ Releases before this convention are not rewritten.
 
 ### Fixed
 
-- `zenodotus --version` now prints the installed version (`zenodotus <version>`) and
-  exits 0. `zenodotus review --version X.Y.Z` is unchanged (the release under
-  review); its help text now says so. README and CONTRIBUTING point bug reporters
-  at the new flag (#140).
+- `zenodotus --version` now prints the installed version
+  (`zenodotus <version>`) and exits 0. `zenodotus review --version X.Y.Z` is
+  unchanged (the release under review); its help text now says so. README and
+  CONTRIBUTING point bug reporters at the new flag (#140).
 
 ### Changed
 
 - Project status is now **maintenance**: the README Status section says so
   (bug and security fixes only, best-effort; no new features planned) and
-  `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as the reporting route,
-  because GitHub private vulnerability reporting is not enabled on this
-  repository. No code change.
+  `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as
+  the reporting route, because GitHub private vulnerability reporting is not
+  enabled on this repository. No code change.
 
 ### Maintenance
 
@@ -68,6 +68,9 @@ Releases before this convention are not rewritten.
 - Added a `Maintenance` section to the changelog conventions, and recorded in
   `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release
   (#139, #146). Documentation only.
+- Corrected the comment above the `pypa/gh-action-pypi-publish` step in
+  `release.yml`: the action is pinned by full commit SHA (v1.14.2), not by
+  semver tag. Comment only; the pin itself is unchanged.
 
 ## [0.4.0] - 2026-11-24
 
