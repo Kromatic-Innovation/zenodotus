@@ -17,6 +17,22 @@ commitment and stays unused, so MINOR and PATCH do double duty:
   entry therefore states its breaking status explicitly**, rather than leaving
   the version number to imply it.
 
+## Changelog sections
+
+Release entries use the Keep a Changelog headings for consumer-visible
+changes: **Added**, **Changed**, **Fixed**, **Removed**, **Deprecated** and
+**Security**. Those headline sections describe what a user of the package
+sees, and a release's one-sentence headline is drawn from them.
+
+From the next release on, changes that no consumer can observe go under a
+separate **Maintenance** heading instead of beside the headline sections:
+CI and workflow edits, dependency and action-pin bumps, lint configuration
+and tooling changes. A Maintenance entry never changes the version bump on
+its own. A change that alters runtime behaviour belongs under Added, Changed
+or Fixed even when it was made while touching tooling. Keeping the two apart
+keeps the headline short and makes a bisect across a release easier to read.
+Releases before this convention are not rewritten.
+
 ## [Unreleased]
 
 ### Changed
@@ -26,6 +42,14 @@ commitment and stays unused, so MINOR and PATCH do double duty:
   `SECURITY.md` and `CONTRIBUTING.md` match. `SECURITY.md` now names email as the reporting route,
   because GitHub private vulnerability reporting is not enabled on this
   repository. No code change.
+
+### Maintenance
+
+- Re-synced the CI workflows from the shared template (#145): `promote-main.yml`
+  was refreshed and the action pins were bumped. No workflow logic changed.
+- Added a `Maintenance` section to the changelog conventions, and recorded in
+  `CONTRIBUTING.md` that unrelated fixes ship as their own PATCH release (#139).
+  Documentation only.
 
 ## [0.4.0] - 2026-11-24
 
