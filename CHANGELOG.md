@@ -39,6 +39,13 @@ Releases before this convention are not rewritten.
 
 ## [Unreleased]
 
+### Fixed
+
+- `zenodotus --version` now prints the installed version (`zenodotus <version>`) and
+  exits 0. `zenodotus review --version X.Y.Z` is unchanged (the release under
+  review); its help text now says so. README and CONTRIBUTING point bug reporters
+  at the new flag (#140).
+
 ### Changed
 
 - Project status is now **maintenance**: the README Status section says so

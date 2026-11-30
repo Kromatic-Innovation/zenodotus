@@ -10,7 +10,7 @@ import json
 
 import pytest
 
-from zenodotus import gates
+from zenodotus import __version__, gates
 from zenodotus.cli import _floor_verdict_line, _run_review, main
 from zenodotus.discovery_log import load
 
@@ -518,3 +518,27 @@ def test_zenodotus_model_env_lets_the_cli_run(tmp_path, capsys, monkeypatch):
                 provider=StubProvider(_GO), now=NOW)
     assert code == 0
     assert "VERDICT: PASS" in capsys.readouterr().out
+
+
+def test_top_level_version_prints_installed_version_and_exits_zero(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip() == f"zenodotus {__version__}"
+
+
+def test_review_version_keeps_meaning_release_under_review(tmp_path, monkeypatch, capsys):
+    from zenodotus import cli
+
+    seen = {}
+
+    def fake_run_review(args, **kwargs):
+        seen["version"] = args.version
+        raise cli.config.ConfigError("stop here")
+
+    monkeypatch.setattr(cli, "_run_review", fake_run_review)
+    assert main(["review", str(tmp_path), "--version", "1.2.3"]) == 2
+    assert seen["version"] == "1.2.3"
+    # It is the reviewed release, not the installed version: nothing was printed
+    # as a version banner.
+    assert f"zenodotus {__version__}" not in capsys.readouterr().out
