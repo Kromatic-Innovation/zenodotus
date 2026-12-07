@@ -5,6 +5,15 @@ on:
     branches: [develop]
   pull_request:
     branches: [develop]
+  # Merge queue (issue #159): the required `CI Required` check must report on
+  # merge-queue test batches, or every queued PR waits out the queue timeout.
+  # No job here reads PR-only context (head_ref, pull_request.*, PR body,
+  # base_ref diffs) and there is no head_ref-keyed concurrency group, so no
+  # step needs a merge_group guard. Add one (`if: github.event_name !=
+  # 'merge_group'`) to any future step that does; the aggregator below
+  # already treats a skipped job as passing.
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 jobs:

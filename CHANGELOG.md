@@ -40,6 +40,13 @@ Releases before this convention are not rewritten.
 
 ## [Unreleased]
 
+### Maintenance
+
+- CI now also runs on GitHub merge-queue batches (`merge_group`), so the
+  required `CI Required` check reports for queued PRs and the develop branch
+  can require a merge queue. A new test pins the trigger and the
+  merge-queue-safe shape of the workflow.
+
 ## [0.4.1] - 2026-11-29
 
 Patch release: installed-version flag. `zenodotus --version` now prints the
