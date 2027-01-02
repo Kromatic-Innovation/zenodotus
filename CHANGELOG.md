@@ -46,6 +46,9 @@ Releases before this convention are not rewritten.
   required `CI Required` check reports for queued PRs and the develop branch
   can require a merge queue. A new test pins the trigger and the
   merge-queue-safe shape of the workflow.
+- Bumped `actions/create-github-app-token` from v3.4.0 to v3.5.0 in
+  `promote-main.yml`. The promotion workflow still authenticates with its App
+  private key; the new OIDC mode is not used.
 
 ## [0.4.1] - 2026-11-29
 
